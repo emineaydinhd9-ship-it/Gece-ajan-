@@ -1,0 +1,32 @@
+name: Gece Ajanı
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-4-hydrogen
+      GEMINI_FALLBACK_MODEL: gemini-3.8-flash
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v5
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Ajanı çalıştır
+        run: python ajan.py
